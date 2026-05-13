@@ -1,0 +1,32 @@
+@startuml
+
+class User {
+  -id: int
+  -name: string
+  +login()
+  +logout()
+}
+
+class Book {
+  -title: string
+  -author: string
+  +getInfo()
+}
+
+class Library {
+  -name: string
+  +addBook()
+  +removeBook()
+}
+
+class Librarian {
+  +issueBook()
+  +acceptBook()
+}
+
+User --> Book : reads
+Library --> Book : contains
+Librarian --> User : serves
+Librarian --> Book : manages
+
+@enduml
